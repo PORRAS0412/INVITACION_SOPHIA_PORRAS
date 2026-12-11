@@ -12,6 +12,7 @@ const EVENT = {
 const slides = [...document.querySelectorAll('.slide')];
 const dots = document.getElementById('slide-dots');
 const envelope = document.getElementById('open-envelope');
+const total = slides.length;
 let current = 0, opened = false;
 
 /* Puntos de navegación */
@@ -25,7 +26,7 @@ slides.forEach((_, i) => {
 });
 
 function go(n) {
-  if (n < 0 || n >= slides.length) return;
+  if (n < 0 || n >= total) return;
   current = n;
   slides.forEach((s, i) => {
     s.classList.toggle('active', i === n);
@@ -36,8 +37,10 @@ function go(n) {
     d.setAttribute('aria-current', i === n ? 'step' : 'false');
   });
   document.getElementById('previous').disabled = n === 0;
-  document.getElementById('next').disabled = n === slides.length - 1;
-  document.getElementById('page-label').textContent = String(n + 1).padStart(2, '0') + ' / 05';
+  document.getElementById('next').disabled = n === total - 1;
+  document.getElementById('page-label').textContent =
+    String(n + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /* Sobre */
@@ -51,13 +54,36 @@ envelope.addEventListener('click', () => {
 });
 document.getElementById('begin-button').addEventListener('click', () => go(1));
 document.getElementById('previous').addEventListener('click', () => go(current - 1));
-document.getElementById('next').addEventListener('click', () => {
+
+function next() {
   if (current === 0 && !opened) envelope.click();
   else go(current + 1);
-});
+}
+document.getElementById('next').addEventListener('click', next);
 document.querySelectorAll('[data-go]').forEach(b =>
   b.addEventListener('click', () => go(Number(b.dataset.go)))
 );
+
+/* Teclado (flechas) */
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') go(current - 1);
+});
+
+/* Deslizar con el dedo en el celular */
+let sx = 0, sy = 0;
+const stage = document.getElementById('invitation-stage');
+stage.addEventListener('touchstart', e => {
+  sx = e.changedTouches[0].clientX;
+  sy = e.changedTouches[0].clientY;
+}, { passive: true });
+stage.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - sx;
+  const dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  if (dx < 0) { if (current > 0 || opened) next(); }
+  else go(current - 1);
+}, { passive: true });
 
 /* Hora del evento (texto) */
 (function showTime() {

@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07142e">
   <title>Los 15 de Sophia</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
@@ -44,20 +45,33 @@
         <button class="secondary" data-go="2">Continúa la historia <i data-lucide="arrow-right"></i></button>
       </section>
 
-      <!-- 3. Recuerdos (fotos en la carpeta img/) -->
+      <!-- 3. Mensaje -->
+      <section class="slide" id="slide-message" aria-label="Mensaje de Sophia y su mamá">
+        <p class="eyebrow">Un mensaje para ti</p>
+        <h2>Queremos que estés</h2>
+        <div class="ornament" aria-hidden="true">✧ ✦ ✧</div>
+        <div class="message">
+          <p>Mi mamá y yo queremos hacerte partícipe de uno de los días más especiales y significativos de nuestras vidas. Nos haría inmensamente felices contar con tu presencia en esta celebración, pues cada persona que hace parte de este día ocupa también un lugar especial en mi vida y guarda un pedacito de nuestra historia.</p>
+          <p>Será un verdadero honor compartir contigo esta fecha tan esperada, crear nuevos recuerdos y celebrar juntos este momento tan importante para nosotras.</p>
+          <p>Con mucho cariño, esperamos que nos acompañes y seas parte de esta noche que quedará guardada para siempre en nuestros corazones. 💙</p>
+        </div>
+        <button class="secondary" data-go="3">Ver los recuerdos <i data-lucide="arrow-right"></i></button>
+      </section>
+
+      <!-- 4. Recuerdos (fotos en la carpeta img/) -->
       <section class="slide" id="slide-memories" aria-label="Recuerdos de Sophia">
         <p class="eyebrow">Los primeros capítulos</p>
         <h2>Pequeños recuerdos,<br>grandes sueños</h2>
         <div class="photo-grid">
-          <div class="photo-slot"><img src="img/foto-1.jpeg" alt="Foto de Sophia de pequeña, recuerdo uno" loading="lazy"></div>
-          <div class="photo-slot"><img src="img/foto-2.jpeg" alt="Foto de Sophia de pequeña, recuerdo dos" loading="lazy"></div>
-          <div class="photo-slot"><img src="img/foto-3.jpeg" alt="Foto de Sophia de pequeña, recuerdo tres" loading="lazy"></div>
+          <div class="photo-slot"><img src="img/foto-1.jpg" alt="Foto de Sophia de pequeña, recuerdo uno" loading="lazy"></div>
+          <div class="photo-slot"><img src="img/foto-2.jpg" alt="Foto de Sophia de pequeña, recuerdo dos" loading="lazy"></div>
+          <div class="photo-slot"><img src="img/foto-3.jpg" alt="Foto de Sophia de pequeña, recuerdo tres" loading="lazy"></div>
         </div>
         <p class="sub">Cada instante nos trajo hasta esta noche mágica.</p>
-        <button class="secondary" data-go="3">Ver la celebración <i data-lucide="arrow-right"></i></button>
+        <button class="secondary" data-go="4">Ver la celebración <i data-lucide="arrow-right"></i></button>
       </section>
 
-      <!-- 4. Detalles -->
+      <!-- 5. Detalles -->
       <section class="slide" id="slide-details" aria-label="Detalles de la celebración">
         <p class="eyebrow">La noche del gran baile</p>
         <h2>La celebración</h2>
@@ -79,7 +93,7 @@
         </div>
       </section>
 
-      <!-- 5. Cuenta regresiva -->
+      <!-- 6. Cuenta regresiva -->
       <section class="slide" id="slide-countdown" aria-label="Cuenta regresiva">
         <p class="eyebrow">Hasta que el reloj marque la hora</p>
         <svg class="carriage" viewBox="0 0 200 105" fill="none" aria-hidden="true">
@@ -104,7 +118,7 @@
     <nav class="bottom" aria-label="Navegación de diapositivas">
       <button class="nav-btn" id="previous" aria-label="Diapositiva anterior" disabled><i data-lucide="arrow-left"></i></button>
       <div class="dots" id="slide-dots" aria-label="Seleccionar diapositiva"></div>
-      <span class="page-label" id="page-label">01 / 05</span>
+      <span class="page-label" id="page-label">01 / 06</span>
       <button class="nav-btn" id="next" aria-label="Diapositiva siguiente"><i data-lucide="arrow-right"></i></button>
     </nav>
   </main>
