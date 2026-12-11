@@ -120,5 +120,24 @@ if (EVENT.locationUrl && /^https?:\/\//i.test(EVENT.locationUrl)) {
   locBtn.classList.add('hidden');
 }
 
+/* Lluvia de sobres (decoración) */
+(function makeRain() {
+  const box = document.getElementById('envelope-rain');
+  if (!box) return;
+  const n = window.innerWidth < 640 ? 12 : 18;
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('span');
+    e.className = 'rain-env';
+    e.style.left = (Math.random() * 96) + '%';
+    e.style.setProperty('--s', (20 + Math.random() * 16) + 'px');
+    e.style.setProperty('--d', (7 + Math.random() * 6) + 's');
+    e.style.setProperty('--delay', (-Math.random() * 12) + 's');
+    e.style.setProperty('--x', (Math.random() * 80 - 40) + 'px');
+    e.style.setProperty('--r0', (Math.random() * 60 - 30) + 'deg');
+    e.style.setProperty('--r1', (Math.random() * 120 - 60) + 'deg');
+    box.appendChild(e);
+  }
+})();
+
 go(0);
 lucide.createIcons();

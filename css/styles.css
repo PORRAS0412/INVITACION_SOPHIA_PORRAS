@@ -77,6 +77,20 @@ h2{font-size:clamp(28px,4.6vw,52px);line-height:1.15;margin-bottom:14px}
 .count-box span{display:block;color:#bbd1e9;font-size:11px;letter-spacing:.23em;text-transform:uppercase;margin-top:11px}
 .carriage{width:170px;max-width:60%;height:auto;aspect-ratio:200/105;margin:0 auto 10px;color:#e6cf9d;opacity:.9}
 
+
+/* Lluvia de sobres */
+.rain-slide{overflow:hidden}
+.rain-slide>*:not(.rain){position:relative;z-index:1}
+.rain{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.rain-env{position:absolute;top:-40px;width:var(--s,26px);height:calc(var(--s,26px)*.68);background:linear-gradient(145deg,#f4e7c6,#d9c08a);border:1px solid #f9e9bd;border-radius:2px;opacity:.85;animation:fall var(--d,8s) linear var(--delay,0s) infinite;box-shadow:0 2px 6px #02081755}
+.rain-env:before{content:"";position:absolute;inset:0;background:linear-gradient(#f9e9bd,#e4cf9c);clip-path:polygon(0 0,100% 0,50% 58%)}
+@keyframes fall{
+  0%{transform:translate3d(0,-40px,0) rotate(var(--r0,-20deg))}
+  100%{transform:translate3d(var(--x,20px),calc(100vh + 120px),0) rotate(var(--r1,25deg))}
+}
+.rain-icon{width:64px;height:64px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;color:var(--gold);margin:4px 0 18px;background:#07142e66}
+.rain-icon svg{width:28px;height:28px}
+
 /* Navegación */
 .bottom{position:relative;z-index:1;width:min(100%,900px);display:flex;align-items:center;justify-content:space-between;gap:12px}
 .nav-btn{background:none;border:1px solid #d8c79688;color:#f4e4c1;border-radius:50%;height:46px;width:46px;flex:none;display:grid;place-items:center}
