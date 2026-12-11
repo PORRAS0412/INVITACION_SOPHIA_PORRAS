@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Los 15 de Sophia</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topline">
+      <span class="brand">S ✦ XV</span>
+      <span class="right">Una noche de ensueño · 23.01.2027</span>
+    </header>
+
+    <div class="stage" id="invitation-stage">
+
+      <!-- 1. Sobre -->
+      <section class="slide active" id="slide-envelope" aria-label="Sobre de invitación">
+        <p class="eyebrow">Una invitación muy especial</p>
+        <h1>Un cuento está<br>por comenzar</h1>
+        <button class="envelope" id="open-envelope" aria-label="Abrir el sobre de invitación" aria-expanded="false">
+          <span class="env-back"></span>
+          <span class="env-letter"><span>Sophia</span><span>MIS QUINCE AÑOS</span></span>
+          <span class="env-front"></span>
+          <span class="env-flap"></span>
+          <span class="env-seal">S</span>
+        </button>
+        <p class="hint" id="envelope-hint">Toca el sello para abrir el sobre</p>
+        <button class="primary reveal hidden" id="begin-button">Descubre la invitación <i data-lucide="arrow-right"></i></button>
+      </section>
+
+      <!-- 2. Presentación -->
+      <section class="slide" id="slide-intro" aria-label="Presentación de Sophia">
+        <p class="eyebrow">Con la magia de un sueño</p>
+        <div class="ornament" aria-hidden="true">✧ ✦ ✧</div>
+        <h2>Érase una vez...</h2>
+        <p class="script">Sophia</p>
+        <p class="sub">Una niña que soñaba con un cuento de hadas. Hoy, ese sueño se convierte en una noche inolvidable.</p>
+        <div class="ornament" aria-hidden="true">✧ ✦ ✧</div>
+        <p class="eyebrow">Te invito a celebrar mis XV años</p>
+        <button class="secondary" data-go="2">Continúa la historia <i data-lucide="arrow-right"></i></button>
+      </section>
+
+      <!-- 3. Recuerdos (fotos en la carpeta img/) -->
+      <section class="slide" id="slide-memories" aria-label="Recuerdos de Sophia">
+        <p class="eyebrow">Los primeros capítulos</p>
+        <h2>Pequeños recuerdos,<br>grandes sueños</h2>
+        <div class="photo-grid">
+          <div class="photo-slot"><img src="img/foto-1.jpeg" alt="Foto de Sophia de pequeña, recuerdo uno" loading="lazy"></div>
+          <div class="photo-slot"><img src="img/foto-2.jpeg" alt="Foto de Sophia de pequeña, recuerdo dos" loading="lazy"></div>
+          <div class="photo-slot"><img src="img/foto-3.jpeg" alt="Foto de Sophia de pequeña, recuerdo tres" loading="lazy"></div>
+        </div>
+        <p class="sub">Cada instante nos trajo hasta esta noche mágica.</p>
+        <button class="secondary" data-go="3">Ver la celebración <i data-lucide="arrow-right"></i></button>
+      </section>
+
+      <!-- 4. Detalles -->
+      <section class="slide" id="slide-details" aria-label="Detalles de la celebración">
+        <p class="eyebrow">La noche del gran baile</p>
+        <h2>La celebración</h2>
+        <div class="details">
+          <div class="detail-card">
+            <span class="detail-label">Fecha</span>
+            <strong>23 de enero<br>de 2027</strong>
+          </div>
+          <div class="detail-card">
+            <span class="detail-label">Hora</span>
+            <strong id="event-time-text">—</strong>
+          </div>
+        </div>
+        <p class="blue-note">Nos reservamos el color azul 💙</p>
+        <div class="location-area">
+          <a class="secondary" id="open-location" href="#" target="_blank" rel="noopener noreferrer">
+            <i data-lucide="map-pin"></i> Ver ubicación
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. Cuenta regresiva -->
+      <section class="slide" id="slide-countdown" aria-label="Cuenta regresiva">
+        <p class="eyebrow">Hasta que el reloj marque la hora</p>
+        <svg class="carriage" viewBox="0 0 200 105" fill="none" aria-hidden="true">
+          <path d="M25 70h150M48 70c-7-12-8-27 0-38 10-13 28-19 52-19s42 6 52 19c8 11 7 26 0 38H48Z" stroke="currentColor" stroke-width="2"/>
+          <path d="M100 14v-9M62 27c12 9 25 12 38 12s26-3 38-12M100 39v31M43 54H20l-8-9M157 54h23l8-9" stroke="currentColor" stroke-width="2"/>
+          <circle cx="57" cy="78" r="13" stroke="currentColor" stroke-width="2"/>
+          <circle cx="143" cy="78" r="13" stroke="currentColor" stroke-width="2"/>
+          <circle cx="57" cy="78" r="4" fill="currentColor"/>
+          <circle cx="143" cy="78" r="4" fill="currentColor"/>
+          <path d="M95 4h10M82 70h36" stroke="currentColor" stroke-width="2"/>
+        </svg>
+        <h2>Falta muy poquito<br>para la magia</h2>
+        <div class="countdown" aria-live="polite">
+          <div class="count-box"><strong id="days-left">—</strong><span>Días</span></div>
+          <div class="count-box"><strong id="hours-left">—</strong><span>Horas</span></div>
+        </div>
+        <p class="sub" id="countdown-message">23 de enero de 2027 · ¡Te espero para vivir un cuento inolvidable!</p>
+        <button class="secondary" data-go="0">Volver al inicio <i data-lucide="rotate-ccw"></i></button>
+      </section>
+    </div>
+
+    <nav class="bottom" aria-label="Navegación de diapositivas">
+      <button class="nav-btn" id="previous" aria-label="Diapositiva anterior" disabled><i data-lucide="arrow-left"></i></button>
+      <div class="dots" id="slide-dots" aria-label="Seleccionar diapositiva"></div>
+      <span class="page-label" id="page-label">01 / 05</span>
+      <button class="nav-btn" id="next" aria-label="Diapositiva siguiente"><i data-lucide="arrow-right"></i></button>
+    </nav>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

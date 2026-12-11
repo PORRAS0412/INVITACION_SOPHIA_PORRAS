@@ -1,0 +1,98 @@
+/* ====== CONFIGURACIÓN: edita aquí ====== */
+const EVENT = {
+  year: 2027,
+  month: 0,          // enero = 0
+  day: 23,
+  hour: 19,          // hora en formato 24 h (19 = 7:00 p. m.)
+  minute: 0,
+  locationUrl: ""    // pega aquí el enlace de Google Maps (https://...)
+};
+/* ======================================= */
+
+const slides = [...document.querySelectorAll('.slide')];
+const dots = document.getElementById('slide-dots');
+const envelope = document.getElementById('open-envelope');
+let current = 0, opened = false;
+
+/* Puntos de navegación */
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'dot';
+  b.setAttribute('aria-label', 'Ir a diapositiva ' + (i + 1));
+  b.addEventListener('click', () => go(i));
+  dots.appendChild(b);
+});
+
+function go(n) {
+  if (n < 0 || n >= slides.length) return;
+  current = n;
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === n);
+    s.setAttribute('aria-hidden', i !== n ? 'true' : 'false');
+  });
+  [...dots.children].forEach((d, i) => {
+    d.classList.toggle('active', i === n);
+    d.setAttribute('aria-current', i === n ? 'step' : 'false');
+  });
+  document.getElementById('previous').disabled = n === 0;
+  document.getElementById('next').disabled = n === slides.length - 1;
+  document.getElementById('page-label').textContent = String(n + 1).padStart(2, '0') + ' / 05';
+}
+
+/* Sobre */
+envelope.addEventListener('click', () => {
+  if (opened) { go(1); return; }
+  opened = true;
+  envelope.classList.add('open');
+  envelope.setAttribute('aria-expanded', 'true');
+  document.getElementById('envelope-hint').textContent = 'La magia comienza aquí';
+  setTimeout(() => document.getElementById('begin-button').classList.remove('hidden'), 700);
+});
+document.getElementById('begin-button').addEventListener('click', () => go(1));
+document.getElementById('previous').addEventListener('click', () => go(current - 1));
+document.getElementById('next').addEventListener('click', () => {
+  if (current === 0 && !opened) envelope.click();
+  else go(current + 1);
+});
+document.querySelectorAll('[data-go]').forEach(b =>
+  b.addEventListener('click', () => go(Number(b.dataset.go)))
+);
+
+/* Hora del evento (texto) */
+(function showTime() {
+  const h12 = EVENT.hour % 12 || 12;
+  const mm = String(EVENT.minute).padStart(2, '0');
+  const suffix = EVENT.hour >= 12 ? 'p. m.' : 'a. m.';
+  document.getElementById('event-time-text').textContent = h12 + ':' + mm + ' ' + suffix;
+})();
+
+/* Cuenta regresiva */
+function updateCountdown() {
+  const target = new Date(EVENT.year, EVENT.month, EVENT.day, EVENT.hour, EVENT.minute);
+  const diff = target.getTime() - Date.now();
+  const days = document.getElementById('days-left');
+  const hours = document.getElementById('hours-left');
+  const msg = document.getElementById('countdown-message');
+  if (diff <= 0) {
+    days.textContent = '0';
+    hours.textContent = '0';
+    msg.textContent = '¡Llegó el día de celebrar los XV años de Sophia!';
+    return;
+  }
+  days.textContent = Math.floor(diff / 86400000);
+  hours.textContent = Math.floor(diff % 86400000 / 3600000);
+}
+updateCountdown();
+setInterval(updateCountdown, 60000);
+
+/* Ubicación */
+const locBtn = document.getElementById('open-location');
+if (EVENT.locationUrl && /^https?:\/\//i.test(EVENT.locationUrl)) {
+  locBtn.href = EVENT.locationUrl;
+} else {
+  locBtn.classList.add('hidden');
+}
+
+go(0);
+lucide.createIcons();
