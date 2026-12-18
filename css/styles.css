@@ -70,6 +70,13 @@ h2{font-size:clamp(28px,4.6vw,52px);line-height:1.15;margin-bottom:14px}
 .blue-note{border-top:1px solid #d7c18e70;border-bottom:1px solid #d7c18e70;padding:14px 22px;color:#e8d2a4;font-family:"Playfair Display",serif;font-size:18px;margin:11px 0 18px}
 .location-area{width:min(100%,540px);display:flex;justify-content:center}
 
+/* Mapa y confirmación */
+.map-card{width:min(100%,600px);padding:8px;border:1px solid #d7c18e80;background:#ffffff0b;margin:6px auto 20px}
+.map-frame{display:block;width:100%;height:320px;border:0;background:#0b1d3f}
+.map-frame.hidden{display:none}
+.rsvp-card{width:min(100%,520px);border:1px solid #d7c18e80;background:#ffffff0b;padding:28px 22px;margin:8px auto;display:flex;flex-direction:column;align-items:center}
+.rsvp-card .sub{margin-bottom:22px}
+
 /* Cuenta regresiva */
 .countdown{display:flex;justify-content:center;gap:14px;margin:25px auto 18px;width:100%}
 .count-box{flex:1 1 0;max-width:130px;padding:17px 8px;border:1px solid #dec68f;background:#ffffff0e}
@@ -120,6 +127,8 @@ h2{font-size:clamp(28px,4.6vw,52px);line-height:1.15;margin-bottom:14px}
   .detail-card{padding:14px 8px;min-height:108px}
   .detail-card strong{font-size:19px}
   .blue-note{font-size:16px;padding:12px 14px}
+  .map-frame{height:260px}
+  .rsvp-card{padding:22px 16px}
   .countdown{gap:10px}
   .count-box strong{font-size:42px}
   .count-box span{font-size:10px;letter-spacing:.18em}

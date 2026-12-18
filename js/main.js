@@ -5,7 +5,8 @@ const EVENT = {
   day: 23,
   hour: 19,          // hora en formato 24 h (19 = 7:00 p. m.)
   minute: 0,
-  locationUrl: ""    // pega aquí el enlace de Google Maps (https://...)
+  locationUrl: "https://www.google.com/maps/search/?api=1&query=4.592218416356219,-74.13936407212387",
+  mapEmbedUrl: "https://www.google.com/maps/embed?pb=!4v1797560097178!6m8!1m7!1sVTIOm4k1-rRopWkgNLkyQg!2m2!1d4.592218416356219!2d-74.13936407212387!3f314.2244330337133!4f-3.5945221662143183!5f0.7820865974627469"
 };
 /* ======================================= */
 
@@ -112,12 +113,20 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 60000);
 
-/* Ubicación */
+/* Ubicación (botón "Abrir en Maps") */
 const locBtn = document.getElementById('open-location');
 if (EVENT.locationUrl && /^https?:\/\//i.test(EVENT.locationUrl)) {
   locBtn.href = EVENT.locationUrl;
 } else {
   locBtn.classList.add('hidden');
+}
+
+/* Mapa (iframe) */
+const mapFrame = document.getElementById('map-frame');
+if (EVENT.mapEmbedUrl && /^https:\/\//i.test(EVENT.mapEmbedUrl)) {
+  mapFrame.src = EVENT.mapEmbedUrl;
+} else {
+  mapFrame.classList.add('hidden');
 }
 
 /* Lluvia de sobres (decoración) */
